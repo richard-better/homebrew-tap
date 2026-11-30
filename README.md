@@ -45,7 +45,7 @@ Install [Menagerie](https://github.com/richard-better/menagerie), the menu bar m
 brew install --cask richard-better/tap/menagerie
 ```
 
-Menagerie's [release workflow](https://github.com/richard-better/menagerie/actions/workflows/release.yml) publishes each version as a notarized Developer ID ZIP with its `SHA256SUMS` on the GitHub release `v<version>`, then starts this tap's update for `menagerie`. `scripts/update-menagerie.sh` picks the newest published release, checks the ZIP against `SHA256SUMS`, and writes the cask. It never moves the cask to an older version. The cask appears with the first release. The app has no updater, so update it with `brew upgrade --cask menagerie`. To run the update by hand:
+Menagerie's [release workflow](https://github.com/richard-better/menagerie/actions/workflows/release.yml) publishes each version as a notarized Developer ID ZIP with its `SHA256SUMS` on the GitHub release `v<version>`, then starts this tap's update for `menagerie`; the daily update also checks for new releases. `scripts/update-menagerie.sh` picks the newest published release, checks the ZIP against `SHA256SUMS`, and writes the cask. It never moves the cask to an older version. The cask appears with the first release. The app has no updater, so update it with `brew upgrade --cask menagerie`. To run the update by hand:
 
 ```sh
 gh workflow run update.yml --repo richard-better/homebrew-tap -f cask=menagerie

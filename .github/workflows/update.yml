@@ -15,6 +15,7 @@ on:
           - herdr-core
           - menagerie
   # Herdr publishes no event to start an update from, so its cask and formula check every day.
+  # Menagerie checks too, in case its release could not start the update itself.
   schedule:
     - cron: "17 6 * * *"
 
@@ -33,7 +34,7 @@ jobs:
     strategy:
       max-parallel: 1
       matrix:
-        cask: ${{ fromJSON(inputs.cask && format('["{0}"]', inputs.cask) || '["herdr","herdr-core"]') }}
+        cask: ${{ fromJSON(inputs.cask && format('["{0}"]', inputs.cask) || '["herdr","herdr-core","menagerie"]') }}
     env:
       GH_TOKEN: ${{ github.token }}
       CASK: ${{ matrix.cask }}
