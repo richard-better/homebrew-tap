@@ -37,6 +37,20 @@ gh workflow run update.yml --repo richard-better/homebrew-tap -f cask=trainstack
 
 `scripts/update-trainstack-ride.sh stable|alpha` picks the newest published release of the channel, checks the ZIP against its `SHA256SUMS`, and writes the cask. It never moves a cask to an older version, even if newer releases are deleted. Each cask appears with its channel's first release.
 
+## Menagerie
+
+Install [Menagerie](https://github.com/richard-better/menagerie), the menu bar manager for a fleet of Nix machines, with:
+
+```sh
+brew install --cask richard-better/tap/menagerie
+```
+
+Menagerie's [release workflow](https://github.com/richard-better/menagerie/actions/workflows/release.yml) publishes each version as a notarized Developer ID ZIP with its `SHA256SUMS` on the GitHub release `v<version>`, then starts this tap's update for `menagerie`. `scripts/update-menagerie.sh` picks the newest published release, checks the ZIP against `SHA256SUMS`, and writes the cask. It never moves the cask to an older version. The cask appears with the first release. The app has no updater, so update it with `brew upgrade --cask menagerie`. To run the update by hand:
+
+```sh
+gh workflow run update.yml --repo richard-better/homebrew-tap -f cask=menagerie
+```
+
 ## Herdr
 
 Install [Herdr](https://herdr.dev/), the native app for coding agents, and [herdr-core](https://github.com/herdrdev/herdr-core), the runtime that keeps its terminals running, with:

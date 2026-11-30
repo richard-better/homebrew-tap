@@ -13,6 +13,7 @@ on:
           - trainstack-ride@alpha
           - herdr
           - herdr-core
+          - menagerie
   # Herdr publishes no event to start an update from, so its cask and formula check every day.
   schedule:
     - cron: "17 6 * * *"
@@ -49,6 +50,7 @@ jobs:
             trainstack-ride@alpha) scripts/update-trainstack-ride.sh alpha ;;
             herdr) scripts/update-herdr.sh ;;
             herdr-core) scripts/update-herdr-core.sh ;;
+            menagerie) scripts/update-menagerie.sh ;;
           esac
       - name: Check the style
         if: env.CASK != 'switcheroo'
@@ -68,6 +70,7 @@ jobs:
             trainstack-ride@alpha) app="TrainStack Ride Alpha" ;;
             herdr) app="Herdr" ;;
             herdr-core) app="herdr-core" ;;
+            menagerie) app="Menagerie" ;;
           esac
           git commit -m "chore: update $app to $version"
           git -c credential.helper='!gh auth git-credential' pull --rebase origin main
