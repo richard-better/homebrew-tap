@@ -43,7 +43,7 @@ cask "menagerie" do
   homepage "https://github.com/$repository"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :golden_gate"
+  depends_on macos: :golden_gate
 
   app "Menagerie.app"
 
