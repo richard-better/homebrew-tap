@@ -1,9 +1,9 @@
 class HerdrCore < Formula
   desc "Terminals for coding agents that keep running"
   homepage "https://github.com/herdrdev/herdr-core"
-  url "https://releases.herdr.dev/core/0.1.22/herdr-core-macos-aarch64.tar.gz"
-  version "0.1.22"
-  sha256 "90798daadefa8d126b90ef0bcdbe9c7dda9c6cfbf011a247065ab5da348f350e"
+  url "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-aarch64.tar.gz"
+  version "0.1.23"
+  sha256 "42627cb9328d181b80aaa82f64e4f404fd7df12f9f8c723269d7208d5ea76d09"
   license "Apache-2.0"
 
   livecheck do
