@@ -1,6 +1,6 @@
 cask "herdr" do
-  version "0.1.20"
-  sha256 "1b674decb1bd4b755f9edb946306ea1ea2e5cb8594ffecc1fe9f1b84073e7cfb"
+  version "0.1.21"
+  sha256 "059211c15036c5c71ae5c8dd6b7f628c787d60cfd1d189314f50c88d6a2345dc"
 
   url "https://releases.herdr.dev/app/#{version}/herdr-app-macos-aarch64.tar.gz"
   name "Herdr"
