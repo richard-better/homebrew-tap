@@ -1,6 +1,6 @@
 cask "menagerie" do
-  version "0.4.0"
-  sha256 "3df2c1db65cfb581e2b0dbf645093b2aa800b1ce5b07abaf2718c82d7b3177ac"
+  version "0.5.0"
+  sha256 "49b23804f34fc4fb43f16ce9f8a012966b62eacfbc5f3a397e8c81261108c954"
 
   url "https://github.com/richard-better/menagerie/releases/download/v#{version}/Menagerie-#{version}.zip"
   name "Menagerie"
